@@ -1,0 +1,184 @@
+ to cholo Kmp smjhte hai 
+
+Text = A B A B D A B A B C 
+Pattern = A B A B C
+
+ hamko same Pattern serach karna hai ka text se if found to hai jaha se text me Pattern mila uska first index return karna hai 
+
+ // How to slove with native apporach??
+
+ for(i=0;i<=text.size()-Pattern.size();i++){
+    int count=0;
+    for(int j=0;j<Pattern,size();j++){
+        if(text[count]==Pattern[j]){
+            count++;
+        }
+    }
+    if(count==Pattern.size()){
+        return i;
+    }
+ }
+ 
+ mtlb aap har har i ki increment kar rhe (n) jaa rhe ho aur j-0 se m to time complextity O(n*m) it is problem in this sloution
+
+
+ // ek observation dekho
+
+ Text   = A B A B D A B A B C
+Pattern = A B A B C
+
+step 1:-
+i=0 j=0  they are equal to j++,i++;
+step 2:-
+i=1 j=1  they are equal to j++,i++;
+step 3:-
+i=2 j=2  they are equal to j++,i++;
+step 4:-
+i=3 j=3  they are equal to j++,i++;
+step 5:-
+i=4 j=4  they are not equal 
+to kya karne??? D!=C
+ki j=0 ko again se start karde aur i++ Big NO 
+Observe karo :-
+ ham dekh sakte hai  A B A B 
+ me equal hai A B to hamko prefix lena zururi bhi hai ??
+ // Nhi ,kyuki ham A B C ko match kar text me ho ans to phir bhi Pattern pura match ho sakta hai , aur ek chiz aur Observe karo ab i ko i=1 se start ke need nhi again mil sakta hai
+
+step 6:-
+ i=4 j=2 they are not equal again,to kya kare??
+  j-0 - j-1 kya longest prefix aur suffic kya hai  0 hai ,to now j=0
+
+step 7:-
+i=4 j=0 they are not equal, but this j can't be go more behind , i++.
+
+step 8:-
+i-5 j=0 they are equal i++, j++;
+
+step 9:-
+i-6 j=1 they are equal i++, j++;
+
+step 9:-
+i-7 j=2 they are equal i++, j++;
+
+step 9:-
+i-8 j=3 they are equal i++, j++;
+
+step 10:-
+i-9 j=4 they are equal i++,j++;
+
+j saare mil gye hai to return kya karna text me starting index of found substriang
+return i-j (5)
+
+------ question aata hai ham ye kaise pata karne ki longest prefix suffix kya hoti j to control karne ke liye???
+
+-- to is aata concept of LPS array jo ye baatega is index par longest proper prefix aur suffix kya hai us index par ??
+
+jaise ki A B A B  yaha par yeh kaise pata AB aage AB hi hai to ye is LPS array ne baataya 
+// iska code kya hoga aur isko banege iska code likhna apporach kaisa hoga ??
+ A B A B C
+
+ dekho:-
+ strp 1;-
+ 'A' aaya to iska prefix=""  suffix='A'
+ to they are not equal they are not 99.9 %
+ to LPS[0]=0 kar sakte hai na bhai
+
+step 2:-
+ 'A' 'B' they are equal no. LPS[1] =0
+ dekho LPS=[0,1,, ,,.... ] 1 index tak LPS nikal chuka to again nikla zururi to nhi hai ham to nhi do pointer kaise variable banege jo dono ko handle kane me help kar len++ , i++ 
+
+ step 3:- 
+len=1
+i=2
+ they are equal no to kya karge??
+ ABA par 1 equal hai, A=A 
+ to len=LPS[len-1]  
+ 
+ step:-4
+ i=2
+ len=0
+ they are equal to 
+ LPS=[0,1,1]
+ len=1,i-3
+
+ step:-5
+ len-1,i-3
+ ham equal hai re, to 
+ LPS[3]=len+1; (2) shai ABAB to 2 hi to hai 
+  LPS=[0,1,1,2,0]
+len-2,i-4
+
+step:- 6
+len-2,i-4 they are not equal,
+to Pattern[4]='C' bole mai nhi mana mere kio equal nhi hi, to bahi karete hai hai?
+len=LPS[len-1] LPS[1]= 1 
+
+to ab samjho len=LPS[len-1] kyu kar rhe hai??
+ABAB 
+C=B(3 wale se) se karte to ya C=B(1 ke sath compare karne ) baat to same hi hai . 
+aur len hi ktu le LPS me kyki len variable repreest kar rha hai lenght of currnt prefix jo suffix ke equal hai to AB se shootable yehi hai 
+
+step 7:-
+len-1
+i=4
+they are not still equal, to 
+len=LPS[len-1] len=0
+
+step:-5
+len-0
+i=4
+they are not still equal ,to 
+par time len aur behind nhi kar sakte to
+if(len==0){
+    LPS[i]=0;
+    i++; finish for C and also now finishing of loop
+}
+
+to cholo now slove karte hai KMP wala question
+
+Text = A B A B D A B A B C 
+Pattern = A B A B C
+
+int func(){
+    int sizePat=Pattern.size();
+    vector<int>Lps(size,0);
+    int i=1;
+    int len=0;
+    while(i<sizePat){
+        if(Pattern[i]==Pattern[len]){
+            len++;
+            Lps[i]=len;
+            i++;
+        }
+        else{
+            if(len==0){
+                LPS[i]=0;
+                i++;
+            }
+            else{
+                len=LPS[len-1];
+            }
+        }
+    }
+
+  int i2=0;
+  int j=0;
+
+    while(i2<Text.size()){
+       if(text[i]==pattern[j])
+    {
+        i++;
+        j++;
+
+        if(j==m)
+            return i-j;
+    }
+    else
+    {
+        if(j==0)
+            i++;
+        else
+            j=LPS[j-1];
+    }   
+    }
+}
