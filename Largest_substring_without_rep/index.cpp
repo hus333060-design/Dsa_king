@@ -60,47 +60,74 @@
 // }
 
 // dekhi yaha par time complextiy kitni hai O(N^3) there will be error Time limit Exceed
+// To isko ham O(N) tiem complecity me bhi kar sakte hai ,par kaise sidling window se par merko kaise pata chal ki yaha par sidling window use hoga , agar dsa me subarry ya subastring jaise kuch diya ho to chance 99% sidling window yaha par use ho sakta hai
 
-// dekho ham is me kar kya rhe hai abhi tak??
-p w w d k w
-0 1 2 3 4 5
-lenght-1 ke every substring and len-2 all substring and len-3 substrings...........
-len -3 ke liye ham pww,wwk,wke,kew
-left se remove kar kar rhe hai har substring , aur right me add kr rhe hai
-1.len 1- hai isme substring:-
-p
-w
-w
-d
-k
-w
-len-1 hi hogi add me 
-2.len-2 hai isme substrings:-
-[pw]
-[ww]
-[wd]
-[dk]
-[kw]
-len-2 end me hogi pw se 
-len-3
-[pww]-
-[wwd]
-[wdk]
-[dkw]
+// sidling window hai kya ye algo jaise ki binart serach,two pointer,kmp to silding window patter hi hai ro 3 se 4 question karne to ache se dry karne par ache se pattern mind me set ho jayega.
 
-ise  pww - couut kar karte hai hamko pata chalta hai p-1 aur w-2 
-phir wwd aaaya phir count karte hai w-2 d-1 
-to w-2 ka pata hai ki w-2 to isko again scan kar ki kiyo need na hai bhaiye.
- ham kya kar kaise skte hai??
-  ham bolege p ko hata do aur d karo to 
-  kaise count[s[p]]--;
-  count[s[d]]+++
- 
-  phir hoga 'wwd' se w-2 d-1
-  count[s[w]]--
-  count[s[d]]++
+// isme substring ko expend kya shrink karte hai two pointer ke help se yaad nhi karna ke jo baar kuch diff diff par use karege to mind me automatically set ho jayega. j expend karega aur i shrink
+// i
+// p w w d k w
+// j
+// window:-p -- len-2
 
-  phir hoga 'wdk'
+// i
+// p w w d k w
+//   j
+//  window:-pw  --- len-2
+
+// i
+// p w w d k w
+//     j
+//  window:-pww aa agaya par ye problem hai acc to this question no repeated window ki len chahiye 
+//  to dekh pw tak ki to len-2 already hai to isko hat de to kuch problem bhi nhi hogi 
+//      i 
+//  p w w d k w
+//      j
+// window - w -len =1 to par we need to longest sunstring wthout rep len--2 
+
+//      i 
+//  p w w d k w
+//        j
+// window:- wd -- len-2 but still have len-2 no take it you can if you wnat 
+
+//      i 
+//  p w w d k w
+//          j
+// window:- wdk - len-3 now original len will be to 3 to len=3
+
+//      i 
+//  p w w d k w
+//            j
+// now repate ho rha hai to wdk ki len hai to wdk to hata to 
+
+//            i  
+//  p w w d k w
+//            j
+
+// j will be go to j<size() loop end 
 
 
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+int main(){
+  string str="pwwdkw";
+  int len=0;
+  int i=0;
+  int j=0;
+  vector<bool>count(256,0);
+  while(j<str.size())
+  {
+    while(count[str[j]]){
+        count[str[i]]=0;
+        i++;
+    }
+    count[str[j]]=1;
+    len=max(len,j-i+1);
+    j++;
+  }
+cout<<len;
 
+    return 0;
+}

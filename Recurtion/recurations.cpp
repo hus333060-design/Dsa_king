@@ -199,22 +199,410 @@
                              
 // Sum_squ(5)==power(2,5) + Sum_squ(4)
 // Sum_squ(4)==power(2,4) + Sum_squ(3)
-#include <iostream>
-using namespace std;
-int power(int N){
+// #include <iostream>
+// using namespace std;
+// int power(int N){
       
-  return N*N;
-}
+//   return N*N;
+// }
 
-int squ_Sum(int n){
-    if(n==1){
-      return 1;
-    }
-  return power(n)+squ_Sum(n-1);
-}
-int main(){
-  int n=5;
-  cout<<squ_Sum(n);
-  return 0;
+// int squ_Sum(int n){
+//     if(n==1){
+//       return 1;
+//     }
+//   return power(n)+squ_Sum(n-1);
+// }
+// int main(){
+//   int n=5;
+//   cout<<squ_Sum(n);
+//   return 0;
   
-}
+// }
+
+// 3.Sum of cubes of N natural numbers using Recursion.
+// n-5;
+// 1*1*1=1
+// 2*2*2=8
+// 3*3*3=27
+// 4*4*4=64
+// 5*5*5*=125
+// push in stack
+// cudes(1)---- end
+// ---------------------------------------
+// cudes(2)-exuction -- int cude=8 cudes(1)
+// -----------------------------------------
+// cudes(3)-exuction -- int cude=27 cudes(2)
+// ----------------------------------------
+// cudes(4)-exuction -- int cude=64 cudes(3)
+// -----------------------------------------
+// cudes(5)-exuction -- int cude=125 cudes(4)
+// -----------------
+// amain()--cudes(5)
+
+// pop in stakc 
+// cudes(1)-- print -1 return pop 
+// cudes(2)-- print -cude(8) return pop 
+// cudes(3)-- print -cude(27) return pop 
+// cudes(4)-- print -cude(64) return pop 
+// cudes(5)-- print -cude(125) return pop 
+// main() return 0; pop
+
+// #include <iostream>
+// using namespace std;
+// void cubes(int N){
+//   if(N==1){
+//     cout<<1<<endl;
+//     return;
+//   }
+//   int cude=N*N*N;
+//   cubes(N-1);
+//   cout<<cude<<endl;
+
+// }
+// int main(){
+//   int N=100;
+//   cubes(N);
+//   return 0;
+// }
+
+// 3. Given a Number N, check whether it is prime or not using Recursion.
+// #include <iostream>
+// using namespace std;
+// bool primes(int n,int i){
+// if(i>=n-1){
+//   return 1;
+// }
+// if(n%i!=0){
+//   return  primes(n,i+1);
+// }
+// else{
+//   return 0;
+// }
+
+// }
+// int main(){
+//   int n=39;
+//   if(n<=1){
+//     cout<<"It is not a prime";
+//     return 0;
+//   }
+//   int i=2;
+//   if(primes(n,i)){
+//     cout<<"it is a prime";
+//     return 1;
+//   }
+//   cout<<"it is a not prime";
+  
+//   return 0;
+// }
+
+// Finbonacci number
+// #include <iostream>
+// using namespace std;
+// int main(){
+//   int n=10;
+//   int a=0;
+//   int b=1;
+//   int sum=0;
+//   if(n==1){
+//     cout<<0;
+//     return 0;
+//   }
+//   else if(n==2){
+//     cout<<1;
+//     return 0;
+//   }
+//   cout<<0<<" "<<1<<" ";
+//   for(int i=3;i<=n;i++){
+//       sum=a+b;
+//       cout<<sum<<"  ";
+//       a=b;
+//       b=sum;
+
+//   }
+//   return 0;
+// }
+
+// a=20, 40,
+// #include <iostream>
+// #include <vector>
+// int recur(int i,int a,int b,int small){
+//     if(i==small){
+//         return i;
+//     }
+//         return recur(i+1,a,b,small);
+// }
+// int main(){
+//     int a=27;
+//     int b=21;
+//     int i=2;
+//     int small=21;
+//    std::cout<<recur(i,a,b,small);
+//     return 0;
+// }
+
+
+
+// Recuration with Array
+// --- before we must know about how we passes array through function
+
+// print Array with front-back
+// #include <iostream>
+// using namespace std;
+// void print(int arr[],int n,int i){
+//     if(i==n)
+//     {
+//        return ;
+//     }
+//     cout<<arr[i]<<" ";
+//     print(arr,n,i+1);
+// }
+// int main()
+// {
+//     int arr[]={1,2,3,4,5};
+//     int n=5;
+//     print(arr,n,0);
+//     return 0;
+// }
+
+// print back to front
+// #include <iostream>
+// using namespace std;
+// void print(int arr[],int n){
+//     if(n==-1){
+//         return;
+//     }
+//     cout<<arr[n]<<" ";
+//     print(arr,n-1);
+// }
+// int main(){
+//     int arr[]={1,2,3,4,5};
+//     int n=5;
+//     print(arr,n-1);
+//     return 0;
+// }
+
+// sum of all elements
+// #include <iostream>
+// using namespace std;
+// int sum(int arr[],int n){
+//      if(n==0){
+//         return arr[0];
+//      }
+//     return arr[n]+sum(arr,n-1);
+// }
+// int main(){
+//     int arr[]={1,2,3,4,10};
+//     int n=5;
+//     cout<<sum(arr,n-1);
+
+// }
+
+// Min element in array
+// #include <iostream>
+// using namespace std;
+// int minfun(int arr[],int n){
+//     if(n==0){
+//         return arr[0];
+//     }
+//     return min(arr[n],minfun(arr,n-1));
+// }
+// int main(){
+// int arr[]={7,2,4,-9,6};
+// int n=5;
+// cout<<minfun(arr,n-1);
+//     return 0;
+// }
+
+// Find the Maximum element in a given array of size N.
+// #include <iostream>
+// using namespace std;
+// int maxfun(int arr[],int n){
+//     if(n==0){
+//         return arr[0];
+//     }
+//     return max(arr[n],maxfun(arr,n-1));
+// }
+// int main(){
+// int arr[]={7,2,444,-9,6};
+// int n=5;
+// cout<<maxfun(arr,n-1);
+//     return 0;
+// }
+
+//  Find the Product of all elements in a given array of size N.
+// #include <iostream>
+// using namespace std;
+// int product(int arr[],int n){
+//     if(n==0){
+//         return arr[0];
+//     }
+//     return arr[n]*product(arr,n-1);
+// }
+// int main(){
+// int arr[]={2,2,3};
+// int n=3;
+// cout<<product(arr,n-1);
+//     return 0;
+// }
+
+// Find the Number of even elements in a given array of size N.
+// #include <iostream>
+// using namespace std;
+// int numberEven(int arr[],int n,int total){
+//      if(n==0){
+//          return total;
+//      }
+//     if(arr[n]%2==0){
+//         total++;
+//     }
+//    return numberEven(arr,n-1,total);
+// }
+// int main(){
+//  int arr[]={1,2,3,4,54,6,7};
+//  int n=7;
+//  int total=0;
+//  cout<<numberEven(arr,n-1,total);
+//     return 0;
+// }
+
+// String with recurtion
+
+// check plindrome
+// #include <iostream>
+// #include <string>
+// using namespace std;
+// bool ans(string str,int i,int j)
+// {
+//     if(i>j){
+//         return true;
+//     }
+//     if(str[i]!=str[j])
+//     {
+//         return false;
+//     }
+//     return ans(str,i+1,j-1);
+// }
+// int main(){
+//     string s="abba";
+//     int i=0;
+//     int j=s.size()-1;
+//     cout<<ans(s,i,j);
+//     return 0;
+// }
+
+
+// Given a String, count the number of consonants in it.
+// #include <iostream>
+// #include <string>
+// using namespace std;
+// int ans(string s,int i,int total)
+// {
+   
+//     if(i<0){
+//         return total;
+//     }
+//     if(s[i]!='A' && s[i]!='I' && s[i]!='O' && s[i]!='U' && s[i]!='E' && s[i]!='a' && s[i]!='i' && s[i]!='o' && s[i]!='u' && s[i]!='e' )
+//     {
+//         total++;
+//     }
+//    return ans(s,i-1,total);
+// }
+// int main(){
+//     string s="geerksforgeeks";
+//     int i=s.size()-1;
+//     int total=0;
+//     cout<<ans(s,i,total);
+//     return 0;
+// }
+
+// Linear seach and binary serach in recurtion.
+// #include <iostream>
+// using namespace std;
+// int ans(int arr[],int target,int size){
+//  if(size<0){
+//     return -1;
+//  }
+//  if(arr[size]==target){
+//     return size;
+//  }
+
+//  return ans(arr,target,size-1);
+// }
+// int main(){
+//     int arr[]={2,4,3,7,11,8,12};
+//     int size=7;
+//     cout<<ans(arr,3,size-1);
+//     return 0;
+// }
+
+// Binary search in recurtion
+// #include <iostream>
+// using namespace std;
+// int BS(int arr[],int target,int start,int end)
+// {
+//     if(start>end){
+//         return -1;
+//     }
+//     int mid=start+(end-start)/2;
+//     if(arr[mid]==target){
+//         return mid;
+//     }
+//     else if(arr[mid]<target){
+//         start=mid+1;
+//     }
+//     else{
+//         end=mid-1;
+//     }
+//     return BS(arr,target,start,end);
+// }
+// int main(){
+// int arr[]={3,7,11,15,20,22};
+// int size=6;
+// int target=2;
+// int start=0;
+// int end=size-1;
+// cout<<BS(arr,target,start,end);
+//     return 0;
+// }
+
+// Write a recursive function to reverse the elements of an array.
+// #include <iostream>
+// using namespace std;
+// void ans(int arr[],int i,int j)
+// {
+//     if(i>j){
+//         return;
+//     }
+//     int temp=arr[i];
+//     arr[i]=arr[j];
+//     arr[j]=temp;
+//      ans(arr,i+1,j-1);
+// }
+// int main(){
+//     int arr[]={2,4,6,8,10};
+//     int size=5;
+//     int i=0;
+//     int j=size-1;
+//     ans(arr,i,j);
+//     for (int i = 0; i < size; i++)
+//     {
+//         cout << arr[i] << " ";
+//     }
+// }
+// #include <iostream>
+// #include <vector>
+// using namespace std;
+// int sum(vector<int>arr,int n){
+//     if(n<0){
+//         return 0;
+//     }
+
+//     return arr[n]+sum(arr,n-1);
+// }
+// int main(){
+//     vector<int>arr={2,3,4,5,6};
+//     int n=5;
+//     cout<<sum(arr,n-1);
+//     return 0;
+// }
